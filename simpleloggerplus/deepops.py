@@ -26,12 +26,11 @@ def deepReplace(structure, replaceDict):
 
 
 def starPW(x):
-    return len(x) * '*'
+    return len(str(x)) * '*'
+
+SECRETKEYS = ('pass', 'passwd', 'password', 'passwort', 'sharedsecret', 'shared_secret')
 
 def passwordFilter(structure):
     s = deepcopy(structure)
-    deepReplace(s, {'passwd': starPW})
-    deepReplace(s, {'password': starPW})
-    deepReplace(s, {'passwort': starPW})
+    deepReplace(s, {key: starPW for key in SECRETKEYS})
     return s
-
