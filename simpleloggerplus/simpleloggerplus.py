@@ -43,7 +43,7 @@ def log(msg, options = ['showlocation']):
         msg = passwordFilter(msg)
     if 'showlocation' in options:
         trc = traceback.extract_stack()
-        return '{}/{}()/{}:    {}'.format(trc[-3][0], trc[-3][2], re.search('[^\(]*\((.*)\)', trc[-3][3]).group(1), msg)
+        return '{}/{}()/{}:    {}'.format(trc[-3][0], trc[-3][2], re.search(r'[^\(]*\((.*)\)', trc[-3][3]).group(1), msg)
     else:
         return msg
 
@@ -54,7 +54,7 @@ def info(msg, options = []):
     logger.info(log(msg, options))
 
 def warn(msg, options = []):
-    logger.warn(log(msg, options))
+    logger.warning(log(msg, options))
 
 def error(msg,options = []):
     logger.error(log(msg, options))

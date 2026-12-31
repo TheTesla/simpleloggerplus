@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "simpleloggerplus"
+version = "0.0.5"
+description = "A simple, easy to use logging tool"
+authors = ["Stefan Helmert <stefan.helmert@t-online.de>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/TheTesla/simpleloggerplus"
+repository = "https://github.com/TheTesla/simpleloggerplus"
+packages = [{ include = "simpleloggerplus" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
